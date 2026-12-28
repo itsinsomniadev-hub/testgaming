@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoD-like FPS</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js via importmap (CDN, aucune installation) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Canvas 3D injecté ici -->
+  <div id="game-root"></div>
+
+  <!-- ===== HUD ===== -->
+  <div id="hud" class="hidden">
+    <div id="crosshair"><span></span><span></span><span></span><span></span></div>
+
+    <div id="top-bar">
+      <div id="scoreboard">
+        <span id="score-team-a">0</span>
+        <span class="sep">:</span>
+        <span id="score-team-b">0</span>
+      </div>
+      <div id="timer">05:00</div>
+      <div id="mode-label">TDM</div>
+    </div>
+
+    <div id="killfeed"></div>
+
+    <canvas id="minimap" width="180" height="180"></canvas>
+
+    <div id="bottom-bar">
+      <div id="health-box">
+        <div id="health-fill"></div>
+        <span id="health-text">100</span>
+      </div>
+      <div id="ammo-box">
+        <span id="ammo-mag">30</span>
+        <span id="ammo-sep">/</span>
+        <span id="ammo-reserve">90</span>
+      </div>
+      <div id="kda">K/D : 0 / 0</div>
+    </div>
+
+    <div id="hitmarker"></div>
+    <div id="damage-vignette"></div>
+    <div id="reload-hint" class="hidden">RECHARGEMENT…</div>
+  </div>
+
+  <!-- ===== MENU PRINCIPAL ===== -->
+  <div id="menu" class="overlay">
+    <h1>OPERATION: ARENA</h1>
+    <div class="menu-section">
+      <button id="btn-solo">Solo vs Bots</button>
+      <button id="btn-multi">Multijoueur (réseau)</button>
+      <button id="btn-options">Options</button>
+      <button id="btn-quit">Quitter</button>
+    </div>
+  </div>
+
+  <!-- ===== SOUS-MENU SOLO ===== -->
+  <div id="solo-menu" class="overlay hidden">
+    <h2>Partie solo</h2>
+    <label>Difficulté des bots
+      <select id="bot-difficulty">
+        <option value="easy">Facile</option>
+        <option value="normal" selected>Normal</option>
+        <option value="hard">Difficile</option>
+        <option value="veteran">Vétéran</option>
+      </select>
+    </label>
+    <label>Nombre de bots
+      <input type="number" id="bot-count" min="1" max="6" value="5" />
+    </label>
+    <label>Mode de jeu
+      <select id="solo-mode">
+        <option value="ffa">Deathmatch (FFA)</option>
+        <option value="tdm" selected>Team Deathmatch</option>
+        <option value="ctf">Capture the Flag</option>
+      </select>
+    </label>
+    <div class="menu-section">
+      <button id="btn-solo-start">Lancer</button>
+      <button id="btn-solo-back">Retour</button>
+    </div>
+  </div>
+
+  <!-- ===== LOBBY MULTI ===== -->
+  <div id="lobby" class="overlay hidden">
+    <h2>Lobby multijoueur</h2>
+    <label>Pseudo <input id="lobby-nick" maxlength="16" value="Player" /></label>
+    <label>Équipe
+      <select id="lobby-team">
+        <option value="A">Alpha</option>
+        <option value="B">Bravo</option>
+      </select>
+    </label>
+    <label>Mode
+      <select id="lobby-mode">
+        <option value="tdm">Team Deathmatch</option>
+        <option value="ffa">FFA</option>
+        <option value="ctf">CTF</option>
+      </select>
+    </label>
+    <button id="btn-connect">Se connecter</button>
+    <div id="lobby-status">Déconnecté</div>
+    <ul id="lobby-players"></ul>
+    <button id="btn-ready" disabled>Prêt</button>
+    <button id="btn-lobby-back">Retour</button>
+  </div>
+
+  <!-- ===== OPTIONS ===== -->
+  <div id="options-menu" class="overlay hidden">
+    <h2>Options</h2>
+    <label>Sensibilité souris <input type="range" id="opt-sens" min="0.5" max="3" step="0.1" value="1" /></label>
+    <label>Volume <input type="range" id="opt-vol" min="0" max="1" step="0.05" value="0.6" /></label>
+    <button id="btn-opt-back">Retour</button>
+  </div>
+
+  <!-- ===== END SCREEN ===== -->
+  <div id="end-screen" class="overlay hidden">
+    <h2 id="end-title">Fin de partie</h2>
+    <div id="end-stats"></div>
+    <button id="btn-end-menu">Menu principal</button>
+  </div>
+
+  <!-- ===== OVERLAY PAUSE ===== -->
+  <div id="pause-overlay" class="overlay hidden">
+    <h2>Pause</h2>
+    <button id="btn-resume">Reprendre</button>
+    <button id="btn-quit-game">Quitter la partie</button>
+  </div>
+
+  <script type="module" src="./client/main.js"></script>
+</body>
+</html>
