@@ -134,4 +134,39 @@ export class HUD {
         const [fx, fy] = toScreen(pos.x, pos.z);
         ctx.fillStyle = team === 'A' ? '#4da6ff' : '#ff6b6b';
         ctx.fillRect(fx - 4, fy - 6, 8, 10);
-        ctx.strokeStyle = '#fff
+        ctx.strokeStyle = '#fff';
+        ctx.strokeRect(fx - 4, fy - 6, 8, 10);
+      }
+    }
+
+    // Joueur : flèche orientée
+    const [px, py] = toScreen(player.position.x, player.position.z);
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(-player.yaw);
+    ctx.fillStyle = '#5cb85c';
+    ctx.beginPath();
+    ctx.moveTo(0, -6);
+    ctx.lineTo(4, 5);
+    ctx.lineTo(-4, 5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  showHitmarker() {
+    this.hitmarker.classList.add('show');
+    clearTimeout(this._hitmarkerTimeout);
+    this._hitmarkerTimeout = setTimeout(() => {
+      this.hitmarker.classList.remove('show');
+    }, 90);
+  }
+
+  flashDamage() {
+    this.damageVignette.classList.add('hit');
+    clearTimeout(this._vignetteTimeout);
+    this._vignetteTimeout = setTimeout(() => {
+      this.damageVignette.classList.remove('hit');
+    }, 250);
+  }
+}
